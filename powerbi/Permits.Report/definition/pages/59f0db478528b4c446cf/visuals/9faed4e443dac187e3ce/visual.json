@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "9faed4e443dac187e3ce",
+  "position": {
+    "x": 22,
+    "y": 443,
+    "width": 733,
+    "height": 250,
+    "z": 4452,
+    "tabOrder": 4452
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "employer_history"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "employer_history.year",
+              "nativeQueryRef": "Year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "employer_history"
+                    }
+                  },
+                  "Property": "Observed permits"
+                }
+              },
+              "queryRef": "employer_history.Observed permits",
+              "nativeQueryRef": "Observed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "employer_history"
+                    }
+                  },
+                  "Property": "Planning estimate"
+                }
+              },
+              "queryRef": "employer_history.Planning estimate",
+              "nativeQueryRef": "Planning estimate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "employer_history"
+                  }
+                },
+                "Property": "year"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Select one employer above to inspect activity history'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

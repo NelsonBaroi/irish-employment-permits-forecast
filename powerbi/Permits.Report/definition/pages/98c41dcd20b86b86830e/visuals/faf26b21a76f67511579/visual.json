@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "faf26b21a76f67511579",
+  "position": {
+    "x": 632,
+    "y": 380,
+    "width": 626,
+    "height": 155,
+    "z": 4432,
+    "tabOrder": 4432
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "interval_validation"
+                    }
+                  },
+                  "Property": "horizon"
+                }
+              },
+              "queryRef": "interval_validation.horizon",
+              "nativeQueryRef": "Years"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "interval_validation"
+                    }
+                  },
+                  "Property": "observed_coverage"
+                }
+              },
+              "queryRef": "interval_validation.observed_coverage",
+              "nativeQueryRef": "Raw held"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "interval_validation"
+                    }
+                  },
+                  "Property": "observed_coverage_published"
+                }
+              },
+              "queryRef": "interval_validation.observed_coverage_published",
+              "nativeQueryRef": "Rounded held"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "interval_validation"
+                    }
+                  },
+                  "Property": "n"
+                }
+              },
+              "queryRef": "interval_validation.n",
+              "nativeQueryRef": "n"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "interval_validation"
+                  }
+                },
+                "Property": "horizon"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Time-safe empirical coverage; not calibrated intervals'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

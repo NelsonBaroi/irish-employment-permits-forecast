@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "ae3255bbcaa92bded268",
+  "position": {
+    "x": 22,
+    "y": 380,
+    "width": 600,
+    "height": 155,
+    "z": 3822,
+    "tabOrder": 3822
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "count_validation"
+                    }
+                  },
+                  "Property": "origin"
+                }
+              },
+              "queryRef": "count_validation.origin",
+              "nativeQueryRef": "Origin"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "count_validation"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "count_validation.method",
+              "nativeQueryRef": "Count estimate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "count_validation"
+                    }
+                  },
+                  "Property": "mae"
+                }
+              },
+              "queryRef": "count_validation.mae",
+              "nativeQueryRef": "Mean abs. error"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "count_validation"
+                    }
+                  },
+                  "Property": "n"
+                }
+              },
+              "queryRef": "count_validation.n",
+              "nativeQueryRef": "n"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "count_validation"
+                  }
+                },
+                "Property": "origin"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Count forecast error, by origin'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

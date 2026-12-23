@@ -1,0 +1,15 @@
+{
+  "scope": "Forecast only; unchanged original CSV retained locally, public release excludes name-bearing raw data",
+  "inputs": [
+    {
+      "file": "01 - Employer permits 2009-2025.csv",
+      "sha256": "afdd6ca69f0ae614204923165e3d9607532ef4b3e3cb1fc6ebd0fdd448b90575",
+      "bytes": 2987362
+    },
+    {
+      "file": "01 - Data source and field guide.html",
+      "sha256": "2cb6cd30692059c131db31e85dea56b35d9c34359f074aba10924a1c5af971d5",
+      "bytes": 11664
+    }
+  ]
+}

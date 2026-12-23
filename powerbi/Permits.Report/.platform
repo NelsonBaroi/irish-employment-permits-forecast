@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Irish Employment Permits Forecast"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d0bcc0ab-39df-5e91-871c-9c55f0c54c4d"
+  }
+}

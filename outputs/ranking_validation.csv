@@ -1,0 +1,43 @@
+omit_2019,origin,method,selected,both_active,quiet_year_median,quiet_year_total
+False,2018,Recent totals,50,40,63.5,3543
+False,2018,Latest annual count,50,42,63.5,3658
+False,2018,Logistic regression,50,44,53.5,3650
+False,2018,Consistent volume,50,42,32.0,3165
+False,2018,Recent continuity then volume,50,40,41.0,3332
+False,2018,Logistic with minimum 2 active recent years,50,44,53.5,3650
+False,2018,Logistic with all recent years active,50,42,37.5,3278
+False,2020,Recent totals,50,41,71.5,4540
+False,2020,Latest annual count,50,43,79.5,5144
+False,2020,Logistic regression,50,42,77.0,4560
+False,2020,Consistent volume,50,41,69.5,4376
+False,2020,Recent continuity then volume,50,40,71.0,4568
+False,2020,Logistic with minimum 2 active recent years,50,41,77.0,4635
+False,2020,Logistic with all recent years active,50,41,75.0,4550
+False,2022,Recent totals,50,40,51.0,3710
+False,2022,Latest annual count,50,40,57.5,3876
+False,2022,Logistic regression,50,40,50.0,3734
+False,2022,Consistent volume,50,39,42.0,3334
+False,2022,Recent continuity then volume,50,38,45.0,3493
+False,2022,Logistic with minimum 2 active recent years,50,39,45.0,3454
+False,2022,Logistic with all recent years active,50,39,44.5,3421
+True,2018,Recent totals,50,40,63.5,3543
+True,2018,Latest annual count,50,42,63.5,3658
+True,2018,Logistic regression,50,44,53.5,3650
+True,2018,Consistent volume,50,42,32.0,3165
+True,2018,Recent continuity then volume,50,40,41.0,3332
+True,2018,Logistic with minimum 2 active recent years,50,44,53.5,3650
+True,2018,Logistic with all recent years active,50,42,37.5,3278
+True,2020,Recent totals,50,40,71.5,4621
+True,2020,Latest annual count,50,43,79.5,5144
+True,2020,Logistic regression,50,42,79.5,4603
+True,2020,Consistent volume,50,41,69.5,4316
+True,2020,Recent continuity then volume,50,41,71.5,4550
+True,2020,Logistic with minimum 2 active recent years,50,42,75.0,4565
+True,2020,Logistic with all recent years active,50,42,75.0,4565
+True,2022,Recent totals,50,40,51.0,3710
+True,2022,Latest annual count,50,40,57.5,3876
+True,2022,Logistic regression,50,40,50.0,3734
+True,2022,Consistent volume,50,39,42.0,3334
+True,2022,Recent continuity then volume,50,38,45.0,3493
+True,2022,Logistic with minimum 2 active recent years,50,39,45.0,3454
+True,2022,Logistic with all recent years active,50,39,44.5,3433

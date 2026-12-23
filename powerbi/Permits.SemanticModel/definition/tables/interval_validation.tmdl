@@ -1,0 +1,63 @@
+table interval_validation
+	lineageTag: c09387ed-4b0b-56e3-99fe-22007bef4be6
+
+	column horizon
+		dataType: int64
+		sourceColumn: horizon
+		lineageTag: 1f0fc044-644a-5494-8a47-5117cb9c4faf
+		summarizeBy: none
+
+	column observed_coverage
+		dataType: double
+		sourceColumn: observed_coverage
+		lineageTag: c20a0aea-4c33-5d29-85cd-fb7a1353dd70
+		summarizeBy: none
+		formatString: 0.0%
+
+	column n
+		dataType: int64
+		sourceColumn: n
+		lineageTag: ece78fe3-86c5-5cdc-86c4-549392901354
+		summarizeBy: none
+
+	column radius_from_earlier_origins
+		dataType: double
+		sourceColumn: radius_from_earlier_origins
+		lineageTag: cc801e4b-9d18-59eb-b757-7d78ef148056
+		summarizeBy: none
+		formatString: 0.0
+
+	column calibration_n_known_at_2022
+		dataType: int64
+		sourceColumn: calibration_n_known_at_2022
+		lineageTag: 9ddc3057-db7c-535c-bc8d-a7b4efa2b76c
+		summarizeBy: none
+
+	column radius_all
+		dataType: double
+		sourceColumn: radius_all
+		lineageTag: 76ba44cc-7eb3-582c-82ab-8b5d2de86906
+		summarizeBy: none
+		formatString: 0.0
+
+	column observed_coverage_published
+		dataType: double
+		sourceColumn: observed_coverage_published
+		lineageTag: 621a67a4-a717-53f4-9d65-004ab2badd7c
+		summarizeBy: none
+		formatString: 0.0%
+
+	partition interval_validation = m
+		mode: import
+		source =
+				let
+				    Snapshot = Text.Combine({
+				        "aG9yaXpvbixvYnNlcnZlZF9jb3ZlcmFnZSxuLHJhZGl1c19mcm9tX2VhcmxpZXJfb3JpZ2lucyxjYWxpYnJhdGlvbl9uX2tub3duX2F0XzIwMjIscmFkaXVzX2FsbCxvYnNlcnZlZF9jb3ZlcmFnZV9wdWJsaXNoZWQNCjIsMC44LDUwLDEwNi40MDAwMDAwMDAwMDAwMywxMDAsMTA0LjY2NjY2NjY2NjY2NjY3LDAuODINCjMsMC40OCw1MCw2OS44MDAwMDAwMDAwMDAwMSw1MCw5Ni4zMzMzMzMzMzMzMzMzNCwwLjUNCg=="
+				    }),
+				    Raw = if OutputsFolder = null or OutputsFolder = "" then Binary.FromText(Snapshot, BinaryEncoding.Base64) else File.Contents(OutputsFolder & "\interval_validation.csv"),
+				    Csv = Csv.Document(Raw, [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(Nulls, {{"horizon", Int64.Type}, {"observed_coverage", type number}, {"n", Int64.Type}, {"radius_from_earlier_origins", type number}, {"calibration_n_known_at_2022", Int64.Type}, {"radius_all", type number}, {"observed_coverage_published", type number}}, "en-US")
+				in
+				    Types

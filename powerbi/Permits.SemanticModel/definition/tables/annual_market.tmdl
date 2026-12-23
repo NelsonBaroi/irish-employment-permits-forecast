@@ -1,0 +1,50 @@
+table annual_market
+	lineageTag: 2f02c915-9671-5fb6-961e-62cedb4858eb
+
+	column year
+		dataType: int64
+		sourceColumn: year
+		lineageTag: 9508a860-1177-5474-99e1-163094ecffe5
+		summarizeBy: none
+
+	column recorded_permits
+		dataType: int64
+		sourceColumn: recorded_permits
+		lineageTag: 28299065-39c0-5cb0-a989-7aef03bc40de
+		summarizeBy: none
+
+	column active_keys
+		dataType: int64
+		sourceColumn: active_keys
+		lineageTag: 6571fb39-8f13-5aed-b53e-0e5a6de2b8b6
+		summarizeBy: none
+
+	column official_total
+		dataType: int64
+		sourceColumn: official_total
+		lineageTag: 823f375f-895d-5a3c-811b-dc7147c68566
+		summarizeBy: none
+
+	column unallocated_gap
+		dataType: int64
+		sourceColumn: unallocated_gap
+		lineageTag: cb72767c-5921-5481-8a8a-5a2a7130f061
+		summarizeBy: none
+
+	measure 'Recorded permits' = SUM(annual_market[recorded_permits])
+		formatString: #,0
+
+	partition annual_market = m
+		mode: import
+		source =
+				let
+				    Snapshot = Text.Combine({
+				        "eWVhcixyZWNvcmRlZF9wZXJtaXRzLGFjdGl2ZV9rZXlzLG9mZmljaWFsX3RvdGFsLHVuYWxsb2NhdGVkX2dhcA0KMjAwOSw3OTIwLDMzNzgsNzkyMCwwDQoyMDEwLDczNTMsMzI2Niw3MzUzLDANCjIwMTEsNTIwMCwyMTk0LDUyMDAsMA0KMjAxMiw0MDA1LDE1NjEsNDAwNSwwDQoyMDEzLDM4NTcsMTM0NCwzODU3LDANCjIwMTQsNTQ5NSwxMzg4LDU0OTUsMA0KMjAxNSw3MjUzLDE1NTYsNzM1MywxMDANCjIwMTYsOTM3MywyMDY3LDkzNzMsMA0KMjAxNywxMTM2MSwyMzQxLDExMzYxLDANCjIwMTgsMTMzOTUsMjYzOCwxMzM5OCwzDQoyMDE5LDE0ODU4LDMwNjYsMTYzODMsMTUyNQ0KMjAyMCwxNjQwMCwzNDY4LDE2NDE5LDE5DQoyMDIxLDE2Mjc0LDMzNjcsMTYyNzUsMQ0KMjAyMiwzOTk1NSw2NjI0LDM5OTU1LDANCjIwMjMsMzA5ODEsNjc1MiwzMDk4MSwwDQoyMDI0LDM5MzkwLDgwNTcsMzkzOTAsMA0KMjAyNSwzMTA0NCw4MzMwLDMxMDQ0LDANCg=="
+				    }),
+				    Raw = if OutputsFolder = null or OutputsFolder = "" then Binary.FromText(Snapshot, BinaryEncoding.Base64) else File.Contents(OutputsFolder & "\annual_market.csv"),
+				    Csv = Csv.Document(Raw, [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(Nulls, {{"year", Int64.Type}, {"recorded_permits", Int64.Type}, {"active_keys", Int64.Type}, {"official_total", Int64.Type}, {"unallocated_gap", Int64.Type}}, "en-US")
+				in
+				    Types

@@ -1,0 +1,55 @@
+table numerical_sensitivity
+	lineageTag: a8cad2c7-0ff8-5c35-a3b9-b6ea38d25cdc
+
+	column origin
+		dataType: int64
+		sourceColumn: origin
+		lineageTag: 9fab8d0b-209c-56ea-874d-3afb88edff78
+		summarizeBy: none
+
+	column primary_tol
+		dataType: double
+		sourceColumn: primary_tol
+		lineageTag: 4d6151a2-27b6-5b84-8d1d-2857baa6f087
+		summarizeBy: none
+		formatString: 0.0
+
+	column tighter_tol
+		dataType: double
+		sourceColumn: tighter_tol
+		lineageTag: ab957db8-adc5-5cc5-8503-51e92b7cb2ac
+		summarizeBy: none
+		formatString: 0.0
+
+	column top50_overlap
+		dataType: int64
+		sourceColumn: top50_overlap
+		lineageTag: 30b5a17f-fe14-54fd-a23d-2d85e78a7575
+		summarizeBy: none
+
+	column same_order
+		dataType: boolean
+		sourceColumn: same_order
+		lineageTag: 6b5e41a5-b967-5b41-90f9-5206cc736389
+		summarizeBy: none
+
+	column latest_annual_top50_overlap
+		dataType: int64
+		sourceColumn: latest_annual_top50_overlap
+		lineageTag: 3a14cd06-6efe-52a0-8feb-1fd614796b1b
+		summarizeBy: none
+
+	partition numerical_sensitivity = m
+		mode: import
+		source =
+				let
+				    Snapshot = Text.Combine({
+				        "b3JpZ2luLHByaW1hcnlfdG9sLHRpZ2h0ZXJfdG9sLHRvcDUwX292ZXJsYXAsc2FtZV9vcmRlcixsYXRlc3RfYW5udWFsX3RvcDUwX292ZXJsYXANCjIwMTgsMC4wMDAxLDFlLTA4LDUwLEZhbHNlLDQwDQoyMDIwLDAuMDAwMSwxZS0wOCw1MCxGYWxzZSwzOA0KMjAyMiwwLjAwMDEsMWUtMDgsNDksRmFsc2UsNDANCjIwMjUsMC4wMDAxLDFlLTA4LDQ4LEZhbHNlLDM1DQo="
+				    }),
+				    Raw = if OutputsFolder = null or OutputsFolder = "" then Binary.FromText(Snapshot, BinaryEncoding.Base64) else File.Contents(OutputsFolder & "\numerical_sensitivity.csv"),
+				    Csv = Csv.Document(Raw, [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(Nulls, {{"origin", Int64.Type}, {"primary_tol", type number}, {"tighter_tol", type number}, {"top50_overlap", Int64.Type}, {"same_order", type logical}, {"latest_annual_top50_overlap", Int64.Type}}, "en-US")
+				in
+				    Types

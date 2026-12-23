@@ -1,0 +1,12 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+ref table employer_profiles
+ref table employer_history
+ref table annual_market
+ref table ranking_validation
+ref table count_validation
+ref table interval_validation
+ref table numerical_sensitivity

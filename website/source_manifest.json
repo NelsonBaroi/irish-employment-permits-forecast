@@ -1,0 +1,42 @@
+[
+  {
+    "path": "outputs/employer_profiles.csv",
+    "rows": 50,
+    "sha256": "d07133526c4d1d6c8f0e59fde230437bf53abac430db2e451cc582ba2a226e4b"
+  },
+  {
+    "path": "outputs/ranking_validation.csv",
+    "rows": 42,
+    "sha256": "9593b98e3b6ab2045fae1b884722196c9e05bb5e668e0928d0bbb7a0d0f42df8"
+  },
+  {
+    "path": "outputs/interval_validation.csv",
+    "rows": 2,
+    "sha256": "d14a3dcbfc1ed6cbce8e81c15ff186d3744cf89a4757d8b779017c9d96c14a61"
+  },
+  {
+    "path": "outputs/count_validation.csv",
+    "rows": 6,
+    "sha256": "ba0156786d8847621c23ba307fb3d57ea3c87de7d3eb633dd5af75f07aee2716"
+  },
+  {
+    "path": "outputs/annual_market.csv",
+    "rows": 17,
+    "sha256": "746db2d9250d880c04ab44b6422a1ddb351717a45691b5829700a8918be12828"
+  },
+  {
+    "path": "outputs/numerical_sensitivity.csv",
+    "rows": 4,
+    "sha256": "9718f84f6bb784d61f2fe05bfc7fd6087c0b9664065af379ef0c78a83921864b"
+  },
+  {
+    "path": "outputs/model_calibration.csv",
+    "rows": 6,
+    "sha256": "110a77b6f7fab062c359263ec1408943c0c676d1be6ed8f4a81a5c38f627176e"
+  },
+  {
+    "path": "outputs/employer_history.csv",
+    "rows": 950,
+    "sha256": "651256031eff9a3b44df06e90aafd46f10f9b843291f3ef5cb8a71236b6b3855"
+  }
+]

@@ -1,0 +1,42 @@
+table count_validation
+	lineageTag: 1002ce14-32b5-5622-99d0-126b17d4362c
+
+	column origin
+		dataType: int64
+		sourceColumn: origin
+		lineageTag: e415dc3a-965c-5ca3-bfcc-5eb0a495084e
+		summarizeBy: none
+
+	column method
+		dataType: string
+		sourceColumn: method
+		lineageTag: 0f46d06e-c753-5a1c-aa18-78c2e38f2ba1
+		summarizeBy: none
+
+	column mae
+		dataType: double
+		sourceColumn: mae
+		lineageTag: 3e4974cf-c521-576a-9a00-30b113a1c644
+		summarizeBy: none
+		formatString: 0.0
+
+	column n
+		dataType: int64
+		sourceColumn: n
+		lineageTag: dc49dbdb-dac5-575d-ac0e-cee468849c57
+		summarizeBy: none
+
+	partition count_validation = m
+		mode: import
+		source =
+				let
+				    Snapshot = Text.Combine({
+				        "b3JpZ2luLG1ldGhvZCxtYWUsbg0KMjAxOCxMYXRlc3QgeWVhciw0Mi4yMiwxMDANCjIwMTgsVGhyZWUteWVhciBtZWFuLDQyLjg3LDEwMA0KMjAyMCxMYXRlc3QgeWVhciw4MC42NSwxMDANCjIwMjAsVGhyZWUteWVhciBtZWFuLDg4LjAxLDEwMA0KMjAyMixMYXRlc3QgeWVhciwxMzcuNDcsMTAwDQoyMDIyLFRocmVlLXllYXIgbWVhbiw3Mi42MiwxMDANCg=="
+				    }),
+				    Raw = if OutputsFolder = null or OutputsFolder = "" then Binary.FromText(Snapshot, BinaryEncoding.Base64) else File.Contents(OutputsFolder & "\count_validation.csv"),
+				    Csv = Csv.Document(Raw, [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(Nulls, {{"origin", Int64.Type}, {"method", type text}, {"mae", type number}, {"n", Int64.Type}}, "en-US")
+				in
+				    Types

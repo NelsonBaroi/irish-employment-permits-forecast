@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cd386c175afb727323b1",
+  "position": {
+    "x": 22,
+    "y": 543,
+    "width": 600,
+    "height": 150,
+    "z": 5452,
+    "tabOrder": 5452
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "numerical_sensitivity"
+                    }
+                  },
+                  "Property": "origin"
+                }
+              },
+              "queryRef": "numerical_sensitivity.origin",
+              "nativeQueryRef": "Origin"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "numerical_sensitivity"
+                    }
+                  },
+                  "Property": "top50_overlap"
+                }
+              },
+              "queryRef": "numerical_sensitivity.top50_overlap",
+              "nativeQueryRef": "Tolerance Top50 overlap"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "numerical_sensitivity"
+                    }
+                  },
+                  "Property": "same_order"
+                }
+              },
+              "queryRef": "numerical_sensitivity.same_order",
+              "nativeQueryRef": "Same exact order"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "numerical_sensitivity"
+                    }
+                  },
+                  "Property": "latest_annual_top50_overlap"
+                }
+              },
+              "queryRef": "numerical_sensitivity.latest_annual_top50_overlap",
+              "nativeQueryRef": "Latest-year overlap"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "numerical_sensitivity"
+                  }
+                },
+                "Property": "origin"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Numerical and ranking sensitivity'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "bea3005d8def4ab589ad",
+  "position": {
+    "x": 765,
+    "y": 443,
+    "width": 493,
+    "height": 250,
+    "z": 5195,
+    "tabOrder": 5195
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Forecast method: 2023-25 mean, with separate empirical error ranges for 2027 and 2028. 2026 excluded. Score identifies a relative historical pattern, not a guarantee or calibrated individual probability. Select an employer row to show its history; no calendar-year 2026 forecast is implied. Ranges represent planning uncertainty, not calibrated prediction intervals.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#13304B",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

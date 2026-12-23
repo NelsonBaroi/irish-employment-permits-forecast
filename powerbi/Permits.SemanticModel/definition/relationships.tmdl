@@ -1,0 +1,3 @@
+relationship 3f7740c3-2415-5b80-8588-9a1dfe2c7daf
+	fromColumn: employer_history.company_key
+	toColumn: employer_profiles.company_key

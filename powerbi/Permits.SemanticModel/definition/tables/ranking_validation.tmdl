@@ -1,0 +1,69 @@
+table ranking_validation
+	lineageTag: 444b2417-4ef4-599c-adad-23d5a0931073
+
+	column omit_2019
+		dataType: boolean
+		sourceColumn: omit_2019
+		lineageTag: 8142cf7b-7b11-5577-b454-801d6c46a9bd
+		summarizeBy: none
+
+	column origin
+		dataType: int64
+		sourceColumn: origin
+		lineageTag: eac74cde-3957-52be-a6b7-7f867a89865b
+		summarizeBy: none
+
+	column method
+		dataType: string
+		sourceColumn: method
+		lineageTag: f04f25de-5cde-521a-b40d-f27e7dc121b9
+		summarizeBy: none
+
+	column selected
+		dataType: int64
+		sourceColumn: selected
+		lineageTag: cdacca4b-06ab-518c-b694-668334947dc5
+		summarizeBy: none
+
+	column both_active
+		dataType: int64
+		sourceColumn: both_active
+		lineageTag: 35835635-3f59-58c1-953a-fef7090f9119
+		summarizeBy: none
+
+	column quiet_year_median
+		dataType: double
+		sourceColumn: quiet_year_median
+		lineageTag: 2f8b4687-41f3-5362-add5-c162a45b9f05
+		summarizeBy: none
+		formatString: 0.0
+
+	column quiet_year_total
+		dataType: int64
+		sourceColumn: quiet_year_total
+		lineageTag: 361e9283-c0ce-5b27-a115-607ae23e0661
+		summarizeBy: none
+
+	measure 'Base successes' = CALCULATE(SUM(ranking_validation[both_active]), ranking_validation[omit_2019] = FALSE())
+		formatString: #,0
+
+	measure 'Omit 2019 successes' = CALCULATE(SUM(ranking_validation[both_active]), ranking_validation[omit_2019] = TRUE())
+		formatString: #,0
+
+	partition ranking_validation = m
+		mode: import
+		source =
+				let
+				    Snapshot = Text.Combine({
+				        "b21pdF8yMDE5LG9yaWdpbixtZXRob2Qsc2VsZWN0ZWQsYm90aF9hY3RpdmUscXVpZXRfeWVhcl9tZWRpYW4scXVpZXRfeWVhcl90b3RhbA0KRmFsc2UsMjAxOCxSZWNlbnQgdG90YWxzLDUwLDQwLDYzLjUsMzU0Mw0KRmFsc2UsMjAxOCxMYXRlc3QgYW5udWFsIGNvdW50LDUwLDQyLDYzLjUsMzY1OA0KRmFsc2UsMjAxOCxMb2dpc3RpYyByZWdyZXNzaW9uLDUwLDQ0LDUzLjUsMzY1MA0KRmFsc2UsMjAxOCxDb25zaXN0ZW50IHZvbHVtZSw1MCw0MiwzMi4wLDMxNjUNCkZhbHNlLDIwMTgsUmVjZW50IGNvbnRpbnVpdHkgdGhlbiB2b2x1bWUsNTAsNDAsNDEuMCwzMzMyDQpGYWxzZSwyMDE4LExvZ2lzdGljIHdpdGggbWluaW11bSAyIGFjdGl2ZSByZWNlbnQgeWVhcnMsNTAsNDQsNTMuNSwzNjUwDQpGYWxzZSwyMDE4LExvZ2lzdGljIHdpdGggYWxsIHJlY2VudCB5ZWFycyBhY3RpdmUsNTAsNDIsMzcuNSwzMjc4DQpGYWxzZSwyMDIwLFJlY2VudCB0b3RhbHMsNTAsNDEsNzEuNSw0NTQwDQpGYWxzZSwyMDIwLExhdGVzdCBhbm51YWwgY291bnQsNTAsNDMsNzkuNSw1MTQ0DQpGYWxzZSwyMDIwLExvZ2lzdGljIHJlZ3Jlc3Npb24sNTAsNDIsNzcuMCw0NTYwDQpGYWxzZSwyMDIwLENvbnNpc3RlbnQgdm9sdW1lLDUwLDQxLDY5LjUsNDM3Ng0KRmFsc2UsMjAyMCxSZWNlbnQgY29udGludWl0eSB0aGVuIHZvbHVtZSw1MCw0MCw3MS4wLDQ1NjgNCkZhbHNlLDIwMjAsTG9naXN0aWMgd2l0aCBtaW5pbXVtIDIgYWN0aXZlIHJlY2Vu",
+				        "dCB5ZWFycyw1MCw0MSw3Ny4wLDQ2MzUNCkZhbHNlLDIwMjAsTG9naXN0aWMgd2l0aCBhbGwgcmVjZW50IHllYXJzIGFjdGl2ZSw1MCw0MSw3NS4wLDQ1NTANCkZhbHNlLDIwMjIsUmVjZW50IHRvdGFscyw1MCw0MCw1MS4wLDM3MTANCkZhbHNlLDIwMjIsTGF0ZXN0IGFubnVhbCBjb3VudCw1MCw0MCw1Ny41LDM4NzYNCkZhbHNlLDIwMjIsTG9naXN0aWMgcmVncmVzc2lvbiw1MCw0MCw1MC4wLDM3MzQNCkZhbHNlLDIwMjIsQ29uc2lzdGVudCB2b2x1bWUsNTAsMzksNDIuMCwzMzM0DQpGYWxzZSwyMDIyLFJlY2VudCBjb250aW51aXR5IHRoZW4gdm9sdW1lLDUwLDM4LDQ1LjAsMzQ5Mw0KRmFsc2UsMjAyMixMb2dpc3RpYyB3aXRoIG1pbmltdW0gMiBhY3RpdmUgcmVjZW50IHllYXJzLDUwLDM5LDQ1LjAsMzQ1NA0KRmFsc2UsMjAyMixMb2dpc3RpYyB3aXRoIGFsbCByZWNlbnQgeWVhcnMgYWN0aXZlLDUwLDM5LDQ0LjUsMzQyMQ0KVHJ1ZSwyMDE4LFJlY2VudCB0b3RhbHMsNTAsNDAsNjMuNSwzNTQzDQpUcnVlLDIwMTgsTGF0ZXN0IGFubnVhbCBjb3VudCw1MCw0Miw2My41LDM2NTgNClRydWUsMjAxOCxMb2dpc3RpYyByZWdyZXNzaW9uLDUwLDQ0LDUzLjUsMzY1MA0KVHJ1ZSwyMDE4LENvbnNpc3RlbnQgdm9sdW1lLDUwLDQyLDMyLjAsMzE2NQ0KVHJ1ZSwyMDE4LFJlY2VudCBjb250aW51aXR5IHRoZW4gdm9sdW1lLDUwLDQwLDQxLjAsMzMzMg0KVHJ1ZSwyMDE4LExvZ2lzdGljIHdpdGggbWluaW11bSAyIGFjdGl2ZSBy",
+				        "ZWNlbnQgeWVhcnMsNTAsNDQsNTMuNSwzNjUwDQpUcnVlLDIwMTgsTG9naXN0aWMgd2l0aCBhbGwgcmVjZW50IHllYXJzIGFjdGl2ZSw1MCw0MiwzNy41LDMyNzgNClRydWUsMjAyMCxSZWNlbnQgdG90YWxzLDUwLDQwLDcxLjUsNDYyMQ0KVHJ1ZSwyMDIwLExhdGVzdCBhbm51YWwgY291bnQsNTAsNDMsNzkuNSw1MTQ0DQpUcnVlLDIwMjAsTG9naXN0aWMgcmVncmVzc2lvbiw1MCw0Miw3OS41LDQ2MDMNClRydWUsMjAyMCxDb25zaXN0ZW50IHZvbHVtZSw1MCw0MSw2OS41LDQzMTYNClRydWUsMjAyMCxSZWNlbnQgY29udGludWl0eSB0aGVuIHZvbHVtZSw1MCw0MSw3MS41LDQ1NTANClRydWUsMjAyMCxMb2dpc3RpYyB3aXRoIG1pbmltdW0gMiBhY3RpdmUgcmVjZW50IHllYXJzLDUwLDQyLDc1LjAsNDU2NQ0KVHJ1ZSwyMDIwLExvZ2lzdGljIHdpdGggYWxsIHJlY2VudCB5ZWFycyBhY3RpdmUsNTAsNDIsNzUuMCw0NTY1DQpUcnVlLDIwMjIsUmVjZW50IHRvdGFscyw1MCw0MCw1MS4wLDM3MTANClRydWUsMjAyMixMYXRlc3QgYW5udWFsIGNvdW50LDUwLDQwLDU3LjUsMzg3Ng0KVHJ1ZSwyMDIyLExvZ2lzdGljIHJlZ3Jlc3Npb24sNTAsNDAsNTAuMCwzNzM0DQpUcnVlLDIwMjIsQ29uc2lzdGVudCB2b2x1bWUsNTAsMzksNDIuMCwzMzM0DQpUcnVlLDIwMjIsUmVjZW50IGNvbnRpbnVpdHkgdGhlbiB2b2x1bWUsNTAsMzgsNDUuMCwzNDkzDQpUcnVlLDIwMjIsTG9naXN0aWMgd2l0aCBtaW5pbXVtIDIgYWN0aXZlIHJlY2Vu",
+				        "dCB5ZWFycyw1MCwzOSw0NS4wLDM0NTQNClRydWUsMjAyMixMb2dpc3RpYyB3aXRoIGFsbCByZWNlbnQgeWVhcnMgYWN0aXZlLDUwLDM5LDQ0LjUsMzQzMw0K"
+				    }),
+				    Raw = if OutputsFolder = null or OutputsFolder = "" then Binary.FromText(Snapshot, BinaryEncoding.Base64) else File.Contents(OutputsFolder & "\ranking_validation.csv"),
+				    Csv = Csv.Document(Raw, [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Types = Table.TransformColumnTypes(Nulls, {{"omit_2019", type logical}, {"origin", Int64.Type}, {"method", type text}, {"selected", Int64.Type}, {"both_active", Int64.Type}, {"quiet_year_median", type number}, {"quiet_year_total", Int64.Type}}, "en-US")
+				in
+				    Types
