@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
   "fresh_isolated_execution": true,
-  "executed_cells": 7,
+  "executed_cells": 10,
   "input_sha256": "afdd6ca69f0ae614204923165e3d9607532ef4b3e3cb1fc6ebd0fdd448b90575",
   "versions": {
     "pandas": "3.0.5",
@@ -45,5 +45,6 @@
     }
   },
   "scope": "All eight CSV files match the frozen exports byte for byte.",
-  "threads": 1
+  "threads": 1,
+  "matplotlib_figures": 6
 }

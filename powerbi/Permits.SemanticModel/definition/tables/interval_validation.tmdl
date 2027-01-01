@@ -47,6 +47,12 @@ table interval_validation
 		summarizeBy: none
 		formatString: 0.0%
 
+	measure 'Before rounding' = SELECTEDVALUE(interval_validation[observed_coverage])
+		formatString: 0%
+
+	measure 'After rounding' = SELECTEDVALUE(interval_validation[observed_coverage_published])
+		formatString: 0%
+
 	partition interval_validation = m
 		mode: import
 		source =

@@ -26,6 +26,12 @@ table count_validation
 		lineageTag: dc49dbdb-dac5-575d-ac0e-cee468849c57
 		summarizeBy: none
 
+	measure 'Three-year mean' = CALCULATE(SELECTEDVALUE(count_validation[mae]), count_validation[method]="Three-year mean")
+		formatString: 0.00
+
+	measure 'Latest count' = CALCULATE(SELECTEDVALUE(count_validation[mae]), count_validation[method]="Latest year")
+		formatString: 0.00
+
 	partition count_validation = m
 		mode: import
 		source =

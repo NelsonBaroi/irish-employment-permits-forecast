@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "beee3ea94aa26b2e82b2",
   "position": {
-    "x": 20,
-    "y": 601,
-    "width": 574,
-    "height": 111,
-    "z": 6030,
-    "tabOrder": 6030
+    "x": 24,
+    "y": 610,
+    "width": 610,
+    "height": 93,
+    "z": 4,
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "textbox",
@@ -20,11 +20,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "The three-year mean won only the 2022 test. That was enough to lower the average error across 300 forecasts from 86.78 to 67.83 permits.",
+                    "value": "Omitting 2019 left the leading totals unchanged. These tests helped choose the rule. Check it again on new data.",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#13304B",
-                      "fontWeight": "normal"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "fontWeight": "normal",
+                      "color": "#111111"
                     }
                   }
                 ]

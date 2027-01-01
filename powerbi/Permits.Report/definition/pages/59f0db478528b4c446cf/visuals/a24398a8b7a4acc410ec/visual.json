@@ -2,16 +2,49 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "a24398a8b7a4acc410ec",
   "position": {
-    "x": 20,
-    "y": 2,
-    "width": 1240,
-    "height": 59,
-    "z": 40,
-    "tabOrder": 40
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 65,
+    "z": 0,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
     "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3B261C'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "objects": {
       "general": [
         {
@@ -20,11 +53,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which employers may record permits in both 2027 and 2028?",
+                    "value": "  03    Employer history and planning ranges for 2027–28",
                     "textStyle": {
-                      "fontSize": "21pt",
-                      "color": "#13304B",
-                      "fontWeight": "bold"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "23pt",
+                      "fontWeight": "bold",
+                      "color": "#FCFAF6"
                     }
                   }
                 ]

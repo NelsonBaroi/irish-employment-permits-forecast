@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "bea3005d8def4ab589ad",
   "position": {
-    "x": 801,
-    "y": 452,
-    "width": 454,
-    "height": 254,
-    "z": 5321,
-    "tabOrder": 5321
+    "x": 24,
+    "y": 645,
+    "width": 590,
+    "height": 65,
+    "z": 4,
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "textbox",
@@ -20,11 +20,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Active / 3 counts years with permits in 2023–25. The mean over those three years gives both estimates. The chart skips 2026.\n\nBrackets show ranges based on past errors. Only 25 of 50 third-year counts fell inside the rounded test range. Avoid using it as a staffing target.",
+                    "value": "Rank reflects evidence of continued permit activity. It cannot establish hiring or sponsorship chances.",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#13304B",
-                      "fontWeight": "normal"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "fontWeight": "normal",
+                      "color": "#111111"
                     }
                   }
                 ]

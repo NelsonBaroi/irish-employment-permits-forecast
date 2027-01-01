@@ -1,4 +1,4 @@
-"""Rebuild the two Desktop pages and their embedded forecast tables."""
+"""Rebuild the three analytical pages and their embedded forecast tables."""
 
 import base64
 import csv
@@ -18,9 +18,7 @@ URL = "https://developer.microsoft.com/json-schemas/fabric/"
 
 def dump(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n"
-    )
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
 
 
 def out(path, text):
@@ -72,9 +70,7 @@ for folder, kind in [(r, "Report"), (s, "SemanticModel")]:
             "metadata": {"type": kind, "displayName": "Irish Employment Permits Forecast"},
             "config": {
                 "version": "2.0",
-                "logicalId": str(
-                    uuid.uuid5(uuid.NAMESPACE_URL, "irish-employment-permits-forecast-" + kind)
-                ),
+                "logicalId": str(uuid.uuid5(uuid.NAMESPACE_URL, "irish-employment-permits-forecast-" + kind)),
             },
         },
     )
@@ -144,19 +140,73 @@ tables = {
         "latest_annual_top50_overlap": "int64",
     },
 }
+MARKET, RANKING, COUNTS, COVERAGE, PROFILES, HISTORY = (
+    "annual_market",
+    "ranking_validation",
+    "count_validation",
+    "interval_validation",
+    "employer_profiles",
+    "employer_history",
+)
+# Short axis labels retain a one-to-one mapping to the notebook's seven rules.
+short_names = {
+    "Logistic regression": "Logistic regression",
+    "Latest annual count": "Latest annual count",
+    "Recent totals": "Three-year total",
+    "Recent continuity then volume": "Active years first",
+    "Logistic with minimum 2 active recent years": "Logistic · 2+ years",
+    "Logistic with all recent years active": "Logistic · 3 years",
+    "Consistent volume": "Three-year minimum",
+}
+rule_label = (
+    "SWITCH(ranking_validation[method], "
+    + ", ".join(f'"{key}", "{value}"' for key, value in short_names.items())
+    + ")"
+)
+
+
+# A row selection restricts the profile table. Otherwise show the highest rank in the filtered list.
+def focus(field):
+    return f"VAR k = MIN(employer_profiles[reliability_rank]) RETURN CALCULATE(SELECTEDVALUE({field}), employer_profiles[reliability_rank] = k)"
+
+
+def for_method(method):
+    return f'CALCULATE(SELECTEDVALUE(count_validation[mae]), count_validation[method]="{method}")'
+
+
 measures = {
-    "employer_profiles": {
-        "2027 plan and range": 'IF(HASONEVALUE(employer_profiles[company_key]), FORMAT(SELECTEDVALUE(employer_profiles[estimate_2027]), "0.0") & " [" & FORMAT(SELECTEDVALUE(employer_profiles[low_2027]), "#,0") & "-" & FORMAT(SELECTEDVALUE(employer_profiles[high_2027]), "#,0") & "]")',
-        "2028 plan and range": 'IF(HASONEVALUE(employer_profiles[company_key]), FORMAT(SELECTEDVALUE(employer_profiles[estimate_2028]), "0.0") & " [" & FORMAT(SELECTEDVALUE(employer_profiles[low_2028]), "#,0") & "-" & FORMAT(SELECTEDVALUE(employer_profiles[high_2028]), "#,0") & "]")',
+    MARKET: {
+        "Recorded permits": ("SUM(annual_market[recorded_permits])", "#,0"),
+        "Active keys": ("SELECTEDVALUE(annual_market[active_keys])", "#,0"),
     },
-    "employer_history": {
-        "Observed permits": "IF(HASONEVALUE(employer_profiles[company_key]), SUM(employer_history[recorded_permits]))",
-        "Planning estimate": "IF(HASONEVALUE(employer_profiles[company_key]), SUM(employer_history[estimate]))",
+    RANKING: {
+        "Successes": (
+            "IF(HASONEVALUE(ranking_validation[method]), CALCULATE(SUM(ranking_validation[both_active]), ranking_validation[omit_2019] = FALSE()))",
+            "0",
+        )
     },
-    "annual_market": {"Recorded permits": "SUM(annual_market[recorded_permits])"},
-    "ranking_validation": {
-        "Base successes": "CALCULATE(SUM(ranking_validation[both_active]), ranking_validation[omit_2019] = FALSE())",
-        "Omit 2019 successes": "CALCULATE(SUM(ranking_validation[both_active]), ranking_validation[omit_2019] = TRUE())",
+    COUNTS: {
+        "Three-year mean": (for_method("Three-year mean"), "0.00"),
+        "Latest count": (for_method("Latest year"), "0.00"),
+    },
+    COVERAGE: {
+        "Before rounding": ("SELECTEDVALUE(interval_validation[observed_coverage])", "0%"),
+        "After rounding": ("SELECTEDVALUE(interval_validation[observed_coverage_published])", "0%"),
+    },
+    PROFILES: {
+        "Employer in focus": (focus("employer_profiles[employer]"), None),
+        "Range labels": (
+            'VAR k = MIN(employer_profiles[reliability_rank]) RETURN CONCATENATEX(FILTER(employer_profiles, employer_profiles[reliability_rank] = k), "Mean   " & FORMAT(employer_profiles[estimate_2027],"0.0") & "          2027    " & employer_profiles[low_2027] & " – " & employer_profiles[high_2027] & "            2028     " & employer_profiles[low_2028] & " – " & employer_profiles[high_2028])',
+            None,
+        ),
+    },
+    HISTORY: {
+        "Observed permits": (focus("employer_history[recorded_permits]"), "#,0"),
+        "Lower bound": (focus("employer_history[lower]"), "#,0"),
+        "Point estimate": (focus("employer_history[estimate]"), "#,0.0"),
+        "Upper bound": (focus("employer_history[upper]"), "#,0"),
+        "Below estimate": ("IF(NOT ISBLANK([Point estimate]), [Point estimate] - [Lower bound])", "#,0.0"),
+        "Above estimate": ("IF(NOT ISBLANK([Point estimate]), [Upper bound] - [Point estimate])", "#,0.0"),
     },
 }
 
@@ -210,20 +260,13 @@ for table, cols in tables.items():
                 )
             )
         lines.append("")
-    for name, expr in measures.get(table, {}).items():
-        lines.extend(
-            [f"\tmeasure '{name}' = {expr}", ""]
-            if name.endswith("plan and range")
-            else [
-                f"\tmeasure '{name}' = {expr}",
-                (
-                    "\t\tformatString: #,0.0"
-                    if name == "Planning estimate"
-                    else "\t\tformatString: #,0"
-                ),
-                "",
-            ]
-        )
+    for name, (expression, fmt) in measures.get(table, {}).items():
+        lines.append(f"\tmeasure '{name}' = {expression}")
+        if fmt:
+            lines.append(f"\t\tformatString: {fmt}")
+        lines.append("")
+    if table == RANKING:
+        lines.extend(["\tcolumn 'Rule' = " + rule_label, "\t\tdataType: string", "\t\tsummarizeBy: none", ""])
     typed = ", ".join('{"' + col + '", ' + type_m[typ] + "}" for col, typ in cols.items())
     # Split the snapshot to keep individual TMDL lines short.
     chunks = [data[i : i + 1000] for i in range(0, len(data), 1000)]
@@ -261,346 +304,461 @@ out(
 )
 
 
-# PBIR pages
-def col(t, c):
-    return {"Column": {"Expression": {"SourceRef": {"Entity": t}}, "Property": c}}
-
-
-def measure(t, c):
-    return {"Measure": {"Expression": {"SourceRef": {"Entity": t}}, "Property": c}}
-
-
-def projection(t, c, label=None, kind="c", active=False):
-    v = {
-        "field": measure(t, c) if kind == "m" else col(t, c),
-        "queryRef": t + "." + c,
-        "nativeQueryRef": label or c,
-    }
-    if label:
-        v["displayName"] = label
-    if active:
-        v["active"] = True
-    return v
+# Native Power BI visuals. The declaration order is also the keyboard reading order.
+cashmere, espresso, blue, ink, paper = "#DFD3C3", "#3B261C", "#6495ED", "#111111", "#FCFAF6"
+locations = {}
 
 
 def lit(v):
+    if isinstance(v, str):
+        v = "'" + v.replace("'", "''") + "'"
+    elif isinstance(v, bool):
+        v = str(v).lower()
+    else:
+        v = str(v) + "D"
     return {"expr": {"Literal": {"Value": v}}}
 
 
-def page(tag, name):
-    n = uid(tag)
-    path = d / "pages" / n
-    dump(
-        path / "page.json",
-        {
-            "$schema": schema("page", "2.0.0"),
-            "name": n,
-            "displayName": name,
-            "displayOption": "FitToPage",
-            "height": 720,
-            "width": 1280,
-        },
-    )
-    return path, n
+def fill(colour):
+    return {"solid": {"color": lit(colour)}}
 
 
-def visual(
-    page, tag, kind, x, y, w, h, query=None, title=None, tbox=None, sort=None, direction="Ascending"
-):
-    n = uid(tag)
+def props(**kwargs):
+    return [{"properties": {k: (v if isinstance(v, dict) else lit(v)) for k, v in kwargs.items()}}]
+
+
+def field(t, key):
+    kind = "Measure" if key in measures.get(t, {}) else "Column"
+    return {kind: {"Expression": {"SourceRef": {"Entity": t}}, "Property": key}}
+
+
+def bind(t, key, label=None, axis=False):
+    ref = {"field": field(t, key), "queryRef": t + "." + key, "nativeQueryRef": label or key}
+    if label:
+        ref["displayName"] = label
+    if axis:
+        ref["active"] = True
+    return ref
+
+
+def visual(page, tag, kind, box, query=None, title=None, objects=None, sort=None, bg=None):
+    x, y, width, height = box
+    order = len(locations[page])
+    for left, top, w, h in locations[page]:
+        assert x + width <= left or left + w <= x or y + height <= top or top + h <= y, tag
+    locations[page].append(box)
+    name = uid(tag)
     obj = {"visualType": kind, "drillFilterOtherVisuals": True}
+    container = {}
+    if kind not in {"textbox", "card"}:
+        bg = paper
+    if bg:
+        container["background"] = props(show=True, color=fill(bg), transparency=0)
+    if title:
+        container["title"] = props(show=True, text=title, fontSize=14, bold=True, fontColor=fill(ink))
+    if kind == "barChart":
+        container["visualTooltip"] = props(show=False)
+    if container:
+        obj["visualContainerObjects"] = container
+    if objects:
+        obj["objects"] = objects
     if query:
         obj["query"] = {"queryState": {k: {"projections": v} for k, v in query.items()}}
         if sort:
             obj["query"]["sortDefinition"] = {
-                "sort": [{"field": sort, "direction": direction}],
+                "sort": [{"field": sort[0], "direction": sort[1]}],
                 "isDefaultSort": False,
             }
-    if title:
-        title_style = {
-            "show": lit("true"),
-            "text": lit("'" + title.replace("'", "''") + "'"),
-            "fontSize": lit("14D"),
-            "bold": lit("true"),
-            "fontColor": {"solid": {"color": lit("'#13304B'")}},
-        }
-        obj["visualContainerObjects"] = {"title": [{"properties": title_style}]}
-    if kind == "tableEx":
-        # The same employer can be selected by several rules. A grand total would count it repeatedly.
-        pt = "12D" if tag == "forecast_table" else "11D"
-        obj["objects"] = {
-            "total": [{"properties": {"totals": lit("false")}}],
-            "columnHeaders": [
-                {
-                    "properties": {
-                        "fontSize": lit(pt),
-                        "bold": lit("true"),
-                        "fontColor": {"solid": {"color": lit("'#13304B'")}},
-                    }
-                }
-            ],
-            "values": [{"properties": {"fontSize": lit(pt)}}],
-            "grid": [{"properties": {"rowPadding": lit("1D")}}],
-        }
-    if kind == "lineChart":
-        obj["objects"] = {
-            axis: [{"properties": {"fontSize": lit("11D"), "showAxisTitle": lit("false")}}]
-            for axis in ["categoryAxis", "valueAxis"]
-        }
-        obj["objects"]["legend"] = [{"properties": {"fontSize": lit("11D")}}]
-    if tbox:
-        val, size = tbox
-        obj["objects"] = {
-            "general": [
-                {
-                    "properties": {
-                        "paragraphs": [
-                            {
-                                "textRuns": [
-                                    {
-                                        "value": val,
-                                        "textStyle": {
-                                            "fontSize": str(size) + "pt",
-                                            "color": "#13304B",
-                                            "fontWeight": "bold" if size > 16 else "normal",
-                                        },
-                                    }
-                                ]
-                            }
-                        ]
-                    }
-                }
-            ]
-        }
     dump(
-        page / "visuals" / n / "visual.json",
+        d / "pages" / page / "visuals" / name / "visual.json",
         {
             "$schema": schema("visualContainer", "2.7.0"),
-            "name": n,
-            "position": {
-                "x": x,
-                "y": y,
-                "width": w,
-                "height": h,
-                "z": int(y * 10 + x),
-                "tabOrder": int(y * 10 + x),
-            },
+            "name": name,
+            "position": {"x": x, "y": y, "width": width, "height": height, "z": order, "tabOrder": order},
             "visual": obj,
         },
     )
 
 
-p1, id1 = page("forecast", "Top 50 forecast")
-p2, id2 = page("validation", "Market and tests")
-dump(
-    d / "pages" / "pages.json",
-    {"$schema": schema("pagesMetadata", "1.0.0"), "pageOrder": [id1, id2], "activePageName": id1},
+def text(page, tag, box, items, bg=None):
+    paragraphs = [
+        {
+            "textRuns": [
+                {
+                    "value": value,
+                    "textStyle": {
+                        "fontFamily": "Segoe UI",
+                        "fontSize": f"{size}pt",
+                        "fontWeight": "bold" if bold else "normal",
+                        "color": color,
+                    },
+                }
+            ]
+        }
+        for value, size, color, bold in items
+    ]
+    visual(
+        page, tag, "textbox", box, bg=bg, objects={"general": [{"properties": {"paragraphs": paragraphs}}]}
+    )
+
+
+def note(page, tag, box, value, size=13, color=ink, bg=None):
+    text(page, tag, box, [(value, size, color, False)], bg)
+
+
+def page(tag, name, heading, subtitle):
+    key = uid(tag)
+    locations[key] = []
+    # A highlight leaves the previous employer's bar underneath the new interval.
+    interactions = []
+    if tag == "forecast":
+        interactions = [
+            {"source": uid("forecast_table"), "target": uid(v), "type": "DataFilter"}
+            for v in ("history_chart", "ranges", "focus", "endpoints")
+        ]
+    # Selecting one year should not erase the other years or the separate forecast window.
+    for a, b in {"market": [("permits", "employers")], "forecast": [("history_chart", "ranges")]}.get(
+        tag, []
+    ):
+        interactions.extend(
+            {"source": uid(src), "target": uid(dst), "type": "NoFilter"} for src, dst in [(a, b), (b, a)]
+        )
+    dump(
+        d / "pages" / key / "page.json",
+        {
+            "$schema": schema("page", "2.0.0"),
+            "name": key,
+            "displayName": name,
+            "displayOption": "FitToPage",
+            "visualInteractions": interactions,
+            "objects": {"background": props(color=fill(cashmere), transparency=0)},
+            "height": 720,
+            "width": 1280,
+        },
+    )
+    text(
+        key,
+        tag + "_title",
+        (0, 0, 1280, 65),
+        [(f"  {len(locations):02}    {heading}", 23, paper, True)],
+        espresso,
+    )
+    note(key, tag + "_summary", (22, 70, 1236, 50), subtitle, 14, ink)
+    return key
+
+
+def chart(pg, tag, kind, box, title, t, axis, series, colors, ceiling=None, precision=None, descending=False):
+    values = [bind(t, k) for k in series]
+    query = {"Category": [bind(t, axis, axis.capitalize(), True)], "Y": values}
+    y = {"fontSize": 11, "showAxisTitle": False, "start": 0, "labelColor": fill(ink)}
+    if ceiling:
+        y["end"] = ceiling
+    obj = {
+        "valueAxis": props(**y),
+        "categoryAxis": props(
+            maximumSize=40,
+            fontSize=11,
+            showAxisTitle=False,
+            axisType="Categorical" if kind != "lineChart" else "Continuous",
+            labelColor=fill(ink),
+        ),
+        "legend": props(
+            show=len(series) > 1 and kind != "barChart", position="Top", fontSize=11, labelColor=fill(ink)
+        ),
+        "dataPoint": [
+            {"properties": {"fill": fill(color)}, "selector": {"metadata": v["queryRef"]}}
+            for v, color in zip(values, colors, strict=True)
+        ],
+    }
+    if len(series) == 1:
+        obj["dataPoint"] += props(defaultColor=fill(colors[0]))
+    if precision is not None:
+        obj["labels"] = props(
+            show=True,
+            fontSize=11,
+            labelDisplayUnits=1,
+            labelPrecision=precision,
+            labelPosition="OutsideEnd",
+            color=fill(ink),
+        )
+    if kind == "lineChart":
+        obj["lineStyles"] = props(strokeWidth=3, showMarker=True, markerSize=6)
+    sort = (field(t, series[0]), "Descending") if descending else (field(t, axis), "Ascending")
+    visual(pg, tag, kind, box, query, title, obj, sort)
+
+
+def card(pg, tag, box, key, size, bg=None):
+    visual(
+        pg,
+        tag,
+        "card",
+        box,
+        {"Values": [bind(PROFILES, key)]},
+        objects={
+            "categoryLabels": props(show=False),
+            "labels": props(fontSize=size, color=fill(ink), labelDisplayUnits=1),
+        },
+        bg=bg,
+    )
+
+
+market_page = page(
+    "market",
+    "Market overview",
+    "Irish employment permits fell in 2025",
+    "Active employer keys rose as permit volumes fell. A key groups matching names and can differ from a legal entity.",
 )
-P = projection
-visual(
-    p1,
-    "forecast_title",
-    "textbox",
-    20,
+for i, (label, value, detail) in enumerate(
+    [
+        ("2025   /   RECORDED PERMITS", "31,044", "Down 21.2% from 39,390 in 2024"),
+        ("2025   /   ACTIVE EMPLOYER KEYS", "8,330", "Up 3.4% from 8,057 in 2024"),
+        ("2025   /   FORECAST TOP 50 SHARE", "16.7%", "5,184 of 31,044 permits in 2025"),
+    ]
+):
+    text(
+        market_page,
+        "metric" + str(i),
+        (24 + i * 415, 122, 399, 123),
+        [(label, 12, espresso, True), (value, 26, ink, True), (detail, 12, ink, False)],
+        paper,
+    )
+chart(
+    market_page,
+    "permits",
+    "clusteredColumnChart",
+    (24, 267, 605, 326),
+    "Recorded permits by year",
+    MARKET,
+    "year",
+    ["Recorded permits"],
+    [espresso],
+    44000,
+)
+chart(
+    market_page,
+    "employers",
+    "lineChart",
+    (650, 267, 606, 326),
+    "Employer keys with at least one permit",
+    MARKET,
+    "year",
+    ["Active keys"],
+    [blue],
+    9500,
+)
+text(
+    market_page,
+    "quality",
+    (24, 612, 605, 95),
+    [
+        ("2019 is incomplete", 13, espresso, True),
+        (
+            "August is missing from the company listing. The extract records 14,858 permits against 16,383 officially.",
+            12,
+            ink,
+            False,
+        ),
+    ],
+)
+text(
+    market_page,
+    "context",
+    (650, 612, 606, 95),
+    [
+        ("Why the share matters", 13, espresso, True),
+        (
+            "Most permits fall outside the forecast list. Provide rights information through community groups as well.",
+            12,
+            ink,
+            False,
+        ),
+    ],
+)
+
+tests = page(
+    "validation",
+    "Model evaluation",
+    "Logistic regression led by one case in 150",
+    "Each rule selected 50 keys at three cutoffs. A success means permits in both later years, two and three years ahead.",
+)
+chart(
+    tests,
+    "ranking_methods",
+    "clusteredBarChart",
+    (24, 126, 610, 358),
+    "Selections active in both years  /  150",
+    RANKING,
+    "Rule",
+    ["Successes"],
+    [espresso],
+    150,
+    0,
+    True,
+)
+text(
+    tests,
+    "numeric_check",
+    (24, 502, 610, 89),
+    [
+        ("Almost tied, different shortlists", 14, espresso, True),
+        (
+            "The two leading rules share 35 of 50 keys on the current lists. The 150 past logistic selections cover 85 distinct keys.",
+            12,
+            ink,
+            False,
+        ),
+    ],
+    paper,
+)
+note(
+    tests,
+    "validation_note",
+    (24, 610, 610, 93),
+    "Omitting 2019 left the leading totals unchanged. These tests helped choose the rule. Check it again on new data.",
+    12,
+    ink,
+)
+chart(
+    tests,
+    "count_methods",
+    "clusteredColumnChart",
+    (645, 126, 611, 203),
+    "Mean absolute error by cutoff  /  permits",
+    COUNTS,
+    "origin",
+    ["Three-year mean", "Latest count"],
+    [espresso, blue],
+    170,
     2,
-    1240,
-    59,
-    tbox=("Which employers may record permits in both 2027 and 2028?", 21),
+)
+# Keep the original visual ID when rebuilding an existing checkout.
+note(
+    tests,
+    "market_chart",
+    (645, 337, 611, 82),
+    "The mean won only at the 2022 cutoff. Pooled error (300 cases) was 67.83 permits for the mean and 86.78 for the latest count.",
+    13,
+    ink,
+    paper,
+)
+chart(
+    tests,
+    "interval_coverage",
+    "clusteredColumnChart",
+    (645, 431, 611, 191),
+    "Range coverage by years ahead  /  2022 cutoff",
+    COVERAGE,
+    "horizon",
+    ["Before rounding", "After rounding"],
+    [espresso, blue],
+    1,
+    0,
+)
+note(
+    tests,
+    "weak",
+    (645, 634, 611, 82),
+    "Rounding added one case in 50 at each horizon. Half the third-year counts still fell outside the range.",
+    12,
+    espresso,
+)
+
+top = page(
+    "forecast",
+    "Top 50 forecasts",
+    "Employer history and planning ranges for 2027–28",
+    "Select a row to update both charts. Click a heading to sort. By default the charts show the highest rank in the filtered list.",
 )
 visual(
-    p1,
-    "forecast_summary",
-    "textbox",
-    20,
-    61,
-    1240,
-    48,
-    tbox=(
-        "Select one row to see its history. Rank reflects continued permit activity across all permit types. It cannot predict hiring or sponsorship.",
-        13,
-    ),
+    top,
+    "filter",
+    "slicer",
+    (24, 125, 583, 85),
+    {"Values": [bind(PROFILES, "employer", "Find an employer", True)]},
+    objects={
+        "data": props(mode="Dropdown"),
+        "selection": props(singleSelect=False, selectAllCheckboxEnabled=False),
+        "header": props(show=True, textSize=12, fontColor=fill(ink)),
+    },
 )
 visual(
-    p1,
+    top,
     "forecast_table",
     "tableEx",
-    20,
-    112,
-    1240,
-    325,
+    (24, 220, 590, 412),
     {
         "Values": [
-            P("employer_profiles", "reliability_rank", "Rank"),
-            P("employer_profiles", "employer", "Employer"),
-            P("employer_profiles", "permits_2023", "2023"),
-            P("employer_profiles", "permits_2024", "2024"),
-            P("employer_profiles", "permits_2025", "2025"),
-            P("employer_profiles", "active_recent", "Active / 3"),
-            P("employer_profiles", "2027 plan and range", "2027 [range]", "m"),
-            P("employer_profiles", "2028 plan and range", "2028 [range]", "m"),
+            bind(PROFILES, key, label)
+            for key, label in [
+                ("reliability_rank", "Rank"),
+                ("employer", "Employer"),
+                ("permits_2023", "2023"),
+                ("permits_2024", "2024"),
+                ("permits_2025", "2025"),
+                ("estimate_2027", "Mean"),
+            ]
         ]
     },
-    title="Top 50    |    Recorded permits and annual estimates [scenario range]",
-    sort=col("employer_profiles", "reliability_rank"),
+    "Annual permits and 2023–25 mean",
+    {
+        "total": props(totals=False),
+        "columnHeaders": props(fontSize=11, bold=True, fontColor=fill(ink)),
+        "values": props(fontSize=11),
+        "grid": props(rowPadding=3, outlineColor=fill(espresso)),
+    },
+    (field(PROFILES, "reliability_rank"), "Ascending"),
 )
-visual(
-    p1,
+note(
+    top,
+    "forecast_note",
+    (24, 645, 590, 65),
+    "Rank reflects evidence of continued permit activity. It cannot establish hiring or sponsorship chances.",
+    12,
+    ink,
+)
+card(top, "focus", (634, 125, 622, 63), "Employer in focus", 17, paper)
+chart(
+    top,
     "history_chart",
     "lineChart",
-    20,
-    452,
-    764,
-    250,
+    (634, 197, 622, 198),
+    "Recorded permits  /  2009–2025",
+    HISTORY,
+    "year",
+    ["Observed permits"],
+    [espresso],
+)
+chart(
+    top,
+    "ranges",
+    "barChart",
+    (634, 402, 622, 168),
+    "Planning ranges from past errors  /  permits",
+    HISTORY,
+    "year",
+    ["Lower bound", "Below estimate", "Above estimate"],
+    [paper, espresso, blue],
+)
+card(top, "endpoints", (634, 571, 622, 49), "Range labels", 14)
+note(
+    top,
+    "explain",
+    (634, 625, 622, 83),
+    "Bars span each range and change colour at the mean. August 2019 is missing. There is no 2026 forecast.",
+    12,
+    ink,
+    paper,
+)
+dump(
+    d / "pages" / "pages.json",
     {
-        "Category": [P("employer_history", "year", "Year", active=True)],
-        "Y": [
-            P("employer_history", "Observed permits", "Observed", "m"),
-            P("employer_history", "Planning estimate", "Planning estimate", "m"),
-        ],
+        "$schema": schema("pagesMetadata", "1.0.0"),
+        "pageOrder": list(locations),
+        "activePageName": market_page,
     },
-    title="Selected employer    |    Recorded permits and estimates",
-    sort=col("employer_history", "year"),
 )
-visual(
-    p1,
-    "forecast_note",
-    "textbox",
-    801,
-    452,
-    454,
-    254,
-    tbox=(
-        "Active / 3 counts years with permits in 2023–25. The mean over those three years gives both estimates. The chart skips 2026.\n\nBrackets show ranges based on past errors. Only 25 of 50 third-year counts fell inside the rounded test range. Avoid using it as a staffing target.",
-        13,
-    ),
-)
-visual(
-    p2,
-    "validation_title",
-    "textbox",
-    20,
-    2,
-    1240,
-    59,
-    tbox=("How well did the forecasts perform?", 21),
-)
-visual(
-    p2,
-    "validation_summary",
-    "textbox",
-    20,
-    61,
-    1240,
-    66,
-    tbox=(
-        "Each rule selected 50 keys in 2018, 2020 and 2022. Logistic regression led the latest count by one case across 150 selections. Both identified 40 of 50 in the last test.",
-        14,
-    ),
-)
-visual(
-    p2,
-    "market_chart",
-    "lineChart",
-    20,
-    132,
-    574,
-    246,
-    {
-        "Category": [P("annual_market", "year", "Year", active=True)],
-        "Y": [P("annual_market", "Recorded permits", "Recorded permits", "m")],
-    },
-    title="Irish permits by year    |    August 2019 missing",
-    sort=col("annual_market", "year"),
-)
-visual(
-    p2,
-    "ranking_methods",
-    "tableEx",
-    612,
-    132,
-    648,
-    246,
-    {
-        "Values": [
-            P("ranking_validation", "method", "Ranking rule"),
-            P("ranking_validation", "Base successes", "Base / 150", "m"),
-            P("ranking_validation", "Omit 2019 successes", "Omit 2019", "m"),
-        ]
-    },
-    title="Selections with permits in both later years",
-    sort=measure("ranking_validation", "Base successes"),
-    direction="Descending",
-)
-visual(
-    p2,
-    "count_methods",
-    "tableEx",
-    20,
-    385,
-    574,
-    214,
-    {
-        "Values": [
-            P("count_validation", "origin", "Cutoff"),
-            P("count_validation", "method", "Method"),
-            P("count_validation", "mae", "Error"),
-            P("count_validation", "n", "Cases"),
-        ]
-    },
-    title="Mean absolute error in permits by cutoff",
-    sort=col("count_validation", "origin"),
-)
-visual(
-    p2,
-    "interval_coverage",
-    "tableEx",
-    612,
-    570,
-    648,
-    140,
-    {
-        "Values": [
-            P("interval_validation", "horizon", "Years"),
-            P("interval_validation", "observed_coverage", "Before rounding"),
-            P("interval_validation", "observed_coverage_published", "Rounded"),
-            P("interval_validation", "n", "Cases"),
-        ]
-    },
-    title="Coverage at the 2022 cutoff",
-    sort=col("interval_validation", "horizon"),
-)
-visual(
-    p2,
-    "numeric_check",
-    "tableEx",
-    612,
-    385,
-    648,
-    180,
-    {
-        "Values": [
-            P("numerical_sensitivity", "origin", "Cutoff"),
-            P("numerical_sensitivity", "top50_overlap", "Tighter fit"),
-            P("numerical_sensitivity", "same_order", "Same order?"),
-            P("numerical_sensitivity", "latest_annual_top50_overlap", "Latest count"),
-        ]
-    },
-    title="Shared keys out of 50 when the ranking changes",
-    sort=col("numerical_sensitivity", "origin"),
-)
-visual(
-    p2,
-    "validation_note",
-    "textbox",
-    20,
-    601,
-    574,
-    111,
-    tbox=(
-        "The three-year mean won only the 2022 test. That was enough to lower the average error across 300 forecasts from 86.78 to 67.83 permits.",
-        13,
-    ),
-)
+
+
 for path in d.rglob("*.json"):
     data = json.loads(path.read_text(encoding="utf-8"))
     if path.name == "visual.json":
@@ -613,7 +771,9 @@ for path in d.rglob("*.json"):
                 for kind, field in proj["field"].items():
                     table = field["Expression"]["SourceRef"]["Entity"]
                     c = field["Property"]
-                    assert c in (measures[table] if kind == "Measure" else tables[table]), (
+                    assert (table, c) == (RANKING, "Rule") or c in (
+                        measures[table] if kind == "Measure" else tables[table]
+                    ), (
                         table,
                         c,
                     )
@@ -633,9 +793,7 @@ numerical = load("numerical_sensitivity")
 market = load("annual_market")
 assert len(profiles) == 50 and len({r["company_key"] for r in profiles}) == 50
 assert sorted(int(r["reliability_rank"]) for r in profiles) == list(range(1, 51))
-assert len(history) == 950 and {r["company_key"] for r in history} == {
-    r["company_key"] for r in profiles
-}
+assert len(history) == 950 and {r["company_key"] for r in history} == {r["company_key"] for r in profiles}
 assert len({(r["company_key"], r["year"]) for r in history}) == 950 and len(market) == 17
 for r in profiles:
     for y in (2027, 2028):
@@ -665,6 +823,17 @@ assert (
     )
     == 120
 )
+counts = load("count_validation")
+for label, values in [("Three-year mean", [42.87, 88.01, 72.62]), ("Latest year", [42.22, 80.65, 137.47])]:
+    assert [float(x["mae"]) for x in counts if x["method"] == label and int(x["n"]) == 100] == values
+assert sum(int(x["permits_2025"]) for x in profiles) == 5184
+assert [(int(x["recorded_permits"]), int(x["active_keys"])) for x in market[-2:]] == [
+    (39390, 8057),
+    (31044, 8330),
+]
+assert {int(x["year"]) for x in history} == set(range(2009, 2026)) | {2027, 2028}
+assert {x["method"] for x in rankings} == set(short_names)
+assert len(list(d.rglob("visual.json"))) == sum(map(len, locations.values()))
 # Decode the generated partitions to check that Desktop will read the same CSV bytes.
 for table, digest in files.items():
     text = (m / "tables" / f"{table}.tmdl").read_text(encoding="utf-8")
@@ -674,7 +843,9 @@ for table, digest in files.items():
 dump(
     root / "validation.json",
     {
-        "checks": "Generated source and embedded CSVs. See README for the separate Desktop test.",
+        "checks": "Generated layout, measure bindings and embedded CSVs. Desktop checks are in README.md.",
+        "pages": {page: len(items) for page, items in locations.items()},
+        "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "rows": {t: len(load(t)) for t in tables},
         "verified": {
             "unique_profile_keys": True,
@@ -685,4 +856,4 @@ dump(
         },
     },
 )
-print("Built two pages and verified seven embedded CSV files.")
+print("Built three pages and verified seven embedded CSV files.")

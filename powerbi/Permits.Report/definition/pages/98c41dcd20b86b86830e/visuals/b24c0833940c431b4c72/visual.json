@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "b24c0833940c431b4c72",
   "position": {
-    "x": 20,
-    "y": 61,
-    "width": 1240,
-    "height": 66,
-    "z": 630,
-    "tabOrder": 630
+    "x": 22,
+    "y": 70,
+    "width": 1236,
+    "height": 50,
+    "z": 1,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "textbox",
@@ -20,11 +20,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Each rule selected 50 keys in 2018, 2020 and 2022. Logistic regression led the latest count by one case across 150 selections. Both identified 40 of 50 in the last test.",
+                    "value": "Each rule selected 50 keys at three cutoffs. A success means permits in both later years, two and three years ahead.",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
-                      "color": "#13304B",
-                      "fontWeight": "normal"
+                      "fontWeight": "normal",
+                      "color": "#111111"
                     }
                   }
                 ]

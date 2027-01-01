@@ -48,10 +48,22 @@ table employer_history
 		summarizeBy: none
 		formatString: 0.0
 
-	measure 'Observed permits' = IF(HASONEVALUE(employer_profiles[company_key]), SUM(employer_history[recorded_permits]))
+	measure 'Observed permits' = VAR k = MIN(employer_profiles[reliability_rank]) RETURN CALCULATE(SELECTEDVALUE(employer_history[recorded_permits]), employer_profiles[reliability_rank] = k)
 		formatString: #,0
 
-	measure 'Planning estimate' = IF(HASONEVALUE(employer_profiles[company_key]), SUM(employer_history[estimate]))
+	measure 'Lower bound' = VAR k = MIN(employer_profiles[reliability_rank]) RETURN CALCULATE(SELECTEDVALUE(employer_history[lower]), employer_profiles[reliability_rank] = k)
+		formatString: #,0
+
+	measure 'Point estimate' = VAR k = MIN(employer_profiles[reliability_rank]) RETURN CALCULATE(SELECTEDVALUE(employer_history[estimate]), employer_profiles[reliability_rank] = k)
+		formatString: #,0.0
+
+	measure 'Upper bound' = VAR k = MIN(employer_profiles[reliability_rank]) RETURN CALCULATE(SELECTEDVALUE(employer_history[upper]), employer_profiles[reliability_rank] = k)
+		formatString: #,0
+
+	measure 'Below estimate' = IF(NOT ISBLANK([Point estimate]), [Point estimate] - [Lower bound])
+		formatString: #,0.0
+
+	measure 'Above estimate' = IF(NOT ISBLANK([Point estimate]), [Upper bound] - [Point estimate])
 		formatString: #,0.0
 
 	partition employer_history = m

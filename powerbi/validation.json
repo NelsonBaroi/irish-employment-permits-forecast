@@ -1,5 +1,11 @@
 {
-  "checks": "Generated source and embedded CSVs. See README for the separate Desktop test.",
+  "checks": "Generated layout, measure bindings and embedded CSVs. Desktop checks are in README.md.",
+  "pages": {
+    "e4d693d24e646cb78784": 9,
+    "98c41dcd20b86b86830e": 9,
+    "59f0db478528b4c446cf": 10
+  },
+  "source_sha256": "b61fe3bc45674af6afd10f04b78bb5e05e7a6f103dc4652763d0e5b0491157bd",
   "rows": {
     "employer_profiles": 50,
     "employer_history": 950,

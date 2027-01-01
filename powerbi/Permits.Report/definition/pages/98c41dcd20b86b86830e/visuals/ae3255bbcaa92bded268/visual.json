@@ -2,103 +2,48 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "ae3255bbcaa92bded268",
   "position": {
-    "x": 20,
-    "y": 385,
-    "width": 574,
-    "height": 214,
-    "z": 3870,
-    "tabOrder": 3870
+    "x": 645,
+    "y": 126,
+    "width": 611,
+    "height": 203,
+    "z": 5,
+    "tabOrder": 5
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "drillFilterOtherVisuals": true,
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "count_validation"
-                    }
-                  },
-                  "Property": "origin"
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
-              },
-              "queryRef": "count_validation.origin",
-              "nativeQueryRef": "Cutoff",
-              "displayName": "Cutoff"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "count_validation"
-                    }
-                  },
-                  "Property": "method"
-                }
-              },
-              "queryRef": "count_validation.method",
-              "nativeQueryRef": "Method",
-              "displayName": "Method"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "count_validation"
-                    }
-                  },
-                  "Property": "mae"
-                }
-              },
-              "queryRef": "count_validation.mae",
-              "nativeQueryRef": "Error",
-              "displayName": "Error"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "count_validation"
-                    }
-                  },
-                  "Property": "n"
-                }
-              },
-              "queryRef": "count_validation.n",
-              "nativeQueryRef": "Cases",
-              "displayName": "Cases"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "count_validation"
-                  }
-                },
-                "Property": "origin"
               }
             },
-            "direction": "Ascending"
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FCFAF6'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
           }
-        ],
-        "isDefaultSort": false
-      }
-    },
-    "visualContainerObjects": {
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -112,7 +57,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mean absolute error in permits by cutoff'"
+                  "Value": "'Mean absolute error by cutoff  /  permits'"
                 }
               }
             },
@@ -135,7 +80,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#13304B'"
+                      "Value": "'#111111'"
                     }
                   }
                 }
@@ -146,20 +91,7 @@
       ]
     },
     "objects": {
-      "total": [
-        {
-          "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
+      "valueAxis": [
         {
           "properties": {
             "fontSize": {
@@ -169,19 +101,78 @@
                 }
               }
             },
-            "bold": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
-            "fontColor": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#13304B'"
+                      "Value": "'#111111'"
+                    }
+                  }
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "170D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "maximumSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111111'"
                     }
                   }
                 }
@@ -190,32 +181,208 @@
           }
         }
       ],
-      "values": [
+      "legend": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "11D"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111111'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
       ],
-      "grid": [
+      "dataPoint": [
         {
           "properties": {
-            "rowPadding": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3B261C'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "count_validation.Three-year mean"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6495ED'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "count_validation.Latest count"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'OutsideEnd'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111111'"
+                    }
+                  }
                 }
               }
             }
           }
         }
       ]
+    },
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "count_validation"
+                    }
+                  },
+                  "Property": "origin"
+                }
+              },
+              "queryRef": "count_validation.origin",
+              "nativeQueryRef": "Origin",
+              "displayName": "Origin",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "count_validation"
+                    }
+                  },
+                  "Property": "Three-year mean"
+                }
+              },
+              "queryRef": "count_validation.Three-year mean",
+              "nativeQueryRef": "Three-year mean"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "count_validation"
+                    }
+                  },
+                  "Property": "Latest count"
+                }
+              },
+              "queryRef": "count_validation.Latest count",
+              "nativeQueryRef": "Latest count"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "count_validation"
+                  }
+                },
+                "Property": "origin"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
     }
   }
 }

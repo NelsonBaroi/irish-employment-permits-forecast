@@ -2,104 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "cd386c175afb727323b1",
   "position": {
-    "x": 612,
-    "y": 385,
-    "width": 648,
-    "height": 180,
-    "z": 4462,
-    "tabOrder": 4462
+    "x": 24,
+    "y": 502,
+    "width": 610,
+    "height": 89,
+    "z": 3,
+    "tabOrder": 3
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "textbox",
     "drillFilterOtherVisuals": true,
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "numerical_sensitivity"
-                    }
-                  },
-                  "Property": "origin"
-                }
-              },
-              "queryRef": "numerical_sensitivity.origin",
-              "nativeQueryRef": "Cutoff",
-              "displayName": "Cutoff"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "numerical_sensitivity"
-                    }
-                  },
-                  "Property": "top50_overlap"
-                }
-              },
-              "queryRef": "numerical_sensitivity.top50_overlap",
-              "nativeQueryRef": "Tighter fit",
-              "displayName": "Tighter fit"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "numerical_sensitivity"
-                    }
-                  },
-                  "Property": "same_order"
-                }
-              },
-              "queryRef": "numerical_sensitivity.same_order",
-              "nativeQueryRef": "Same order?",
-              "displayName": "Same order?"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "numerical_sensitivity"
-                    }
-                  },
-                  "Property": "latest_annual_top50_overlap"
-                }
-              },
-              "queryRef": "numerical_sensitivity.latest_annual_top50_overlap",
-              "nativeQueryRef": "Latest count",
-              "displayName": "Latest count"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "numerical_sensitivity"
-                  }
-                },
-                "Property": "origin"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": false
-      }
-    },
     "visualContainerObjects": {
-      "title": [
+      "background": [
         {
           "properties": {
             "show": {
@@ -109,35 +23,21 @@
                 }
               }
             },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Shared keys out of 50 when the ranking changes'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#13304B'"
+                      "Value": "'#FCFAF6'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -146,73 +46,37 @@
       ]
     },
     "objects": {
-      "total": [
+      "general": [
         {
           "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#13304B'"
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Almost tied, different shortlists",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "14pt",
+                      "fontWeight": "bold",
+                      "color": "#3B261C"
                     }
                   }
-                }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The two leading rules share 35 of 50 keys on the current lists. The 150 past logistic selections cover 85 distinct keys.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "fontWeight": "normal",
+                      "color": "#111111"
+                    }
+                  }
+                ]
               }
-            }
-          }
-        }
-      ],
-      "values": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "grid": [
-        {
-          "properties": {
-            "rowPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
+            ]
           }
         }
       ]

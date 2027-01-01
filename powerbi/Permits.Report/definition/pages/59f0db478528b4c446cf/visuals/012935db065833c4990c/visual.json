@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "012935db065833c4990c",
   "position": {
-    "x": 20,
-    "y": 61,
-    "width": 1240,
-    "height": 48,
-    "z": 630,
-    "tabOrder": 630
+    "x": 22,
+    "y": 70,
+    "width": 1236,
+    "height": 50,
+    "z": 1,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "textbox",
@@ -20,11 +20,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Select one row to see its history. Rank reflects continued permit activity across all permit types. It cannot predict hiring or sponsorship.",
+                    "value": "Select a row to update both charts. Click a heading to sort. By default the charts show the highest rank in the filtered list.",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#13304B",
-                      "fontWeight": "normal"
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "14pt",
+                      "fontWeight": "normal",
+                      "color": "#111111"
                     }
                   }
                 ]

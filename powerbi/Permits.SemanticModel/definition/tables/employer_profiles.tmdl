@@ -120,9 +120,9 @@ table employer_profiles
 		lineageTag: 1715bda8-c351-5106-9cf8-6e3c92f9661b
 		summarizeBy: none
 
-	measure '2027 plan and range' = IF(HASONEVALUE(employer_profiles[company_key]), FORMAT(SELECTEDVALUE(employer_profiles[estimate_2027]), "0.0") & " [" & FORMAT(SELECTEDVALUE(employer_profiles[low_2027]), "#,0") & "-" & FORMAT(SELECTEDVALUE(employer_profiles[high_2027]), "#,0") & "]")
+	measure 'Employer in focus' = VAR k = MIN(employer_profiles[reliability_rank]) RETURN CALCULATE(SELECTEDVALUE(employer_profiles[employer]), employer_profiles[reliability_rank] = k)
 
-	measure '2028 plan and range' = IF(HASONEVALUE(employer_profiles[company_key]), FORMAT(SELECTEDVALUE(employer_profiles[estimate_2028]), "0.0") & " [" & FORMAT(SELECTEDVALUE(employer_profiles[low_2028]), "#,0") & "-" & FORMAT(SELECTEDVALUE(employer_profiles[high_2028]), "#,0") & "]")
+	measure 'Range labels' = VAR k = MIN(employer_profiles[reliability_rank]) RETURN CONCATENATEX(FILTER(employer_profiles, employer_profiles[reliability_rank] = k), "Mean   " & FORMAT(employer_profiles[estimate_2027],"0.0") & "          2027    " & employer_profiles[low_2027] & " – " & employer_profiles[high_2027] & "            2028     " & employer_profiles[low_2028] & " – " & employer_profiles[high_2028])
 
 	partition employer_profiles = m
 		mode: import

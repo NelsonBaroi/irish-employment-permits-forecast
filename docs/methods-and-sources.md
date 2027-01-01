@@ -28,6 +28,8 @@ Keep the 2025 lists fixed for evaluation against 2027–28. A 2026 cutoff would 
 
 ## Files and interpretation
 
+Six Python figures link the market trends, concentration, historical method comparisons and employer forecasts to decisions. The Power BI report has three pages: market overview, model evaluation and interactive employer forecasts.
+
 | CSV in [outputs](../outputs/) | Unit |
 |---|---|
 | annual_market | Year, active keys, recorded permits, official total and difference |

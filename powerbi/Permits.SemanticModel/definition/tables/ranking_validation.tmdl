@@ -44,11 +44,12 @@ table ranking_validation
 		lineageTag: 361e9283-c0ce-5b27-a115-607ae23e0661
 		summarizeBy: none
 
-	measure 'Base successes' = CALCULATE(SUM(ranking_validation[both_active]), ranking_validation[omit_2019] = FALSE())
-		formatString: #,0
+	measure 'Successes' = IF(HASONEVALUE(ranking_validation[method]), CALCULATE(SUM(ranking_validation[both_active]), ranking_validation[omit_2019] = FALSE()))
+		formatString: 0
 
-	measure 'Omit 2019 successes' = CALCULATE(SUM(ranking_validation[both_active]), ranking_validation[omit_2019] = TRUE())
-		formatString: #,0
+	column 'Rule' = SWITCH(ranking_validation[method], "Logistic regression", "Logistic regression", "Latest annual count", "Latest annual count", "Recent totals", "Three-year total", "Recent continuity then volume", "Active years first", "Logistic with minimum 2 active recent years", "Logistic · 2+ years", "Logistic with all recent years active", "Logistic · 3 years", "Consistent volume", "Three-year minimum")
+		dataType: string
+		summarizeBy: none
 
 	partition ranking_validation = m
 		mode: import

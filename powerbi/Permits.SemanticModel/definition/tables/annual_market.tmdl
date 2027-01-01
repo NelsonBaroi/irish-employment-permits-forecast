@@ -34,6 +34,9 @@ table annual_market
 	measure 'Recorded permits' = SUM(annual_market[recorded_permits])
 		formatString: #,0
 
+	measure 'Active keys' = SELECTEDVALUE(annual_market[active_keys])
+		formatString: #,0
+
 	partition annual_market = m
 		mode: import
 		source =
