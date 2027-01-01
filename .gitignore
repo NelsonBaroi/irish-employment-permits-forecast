@@ -1,4 +1,5 @@
 data/*.csv
+!data/01 - Employer permits 2009-2025.csv
 data/*.xls*
 __pycache__/
 .ipynb_checkpoints/
