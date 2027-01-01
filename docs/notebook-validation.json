@@ -1,12 +1,14 @@
 {
-  "date": "2026-12-23",
+  "date": "2027-01-01",
   "fresh_isolated_execution": true,
   "executed_cells": 7,
   "input_sha256": "afdd6ca69f0ae614204923165e3d9607532ef4b3e3cb1fc6ebd0fdd448b90575",
   "versions": {
     "pandas": "3.0.5",
     "numpy": "2.5.1",
-    "sklearn": "1.9.0"
+    "sklearn": "1.9.0",
+    "python": "3.12.13",
+    "matplotlib": "3.11.1"
   },
   "output_validation": {
     "annual_market.csv": {
@@ -42,5 +44,6 @@
       "sha256": "9593b98e3b6ab2045fae1b884722196c9e05bb5e668e0928d0bbb7a0d0f42df8"
     }
   },
-  "scope": "seven byte-identical forecast tables; forecast profile exact values in 19 columns"
+  "scope": "All eight CSV files match the frozen exports byte for byte.",
+  "threads": 1
 }

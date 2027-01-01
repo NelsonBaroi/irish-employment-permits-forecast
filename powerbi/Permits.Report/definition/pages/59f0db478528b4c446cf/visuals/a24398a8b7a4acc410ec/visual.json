@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "a24398a8b7a4acc410ec",
   "position": {
-    "x": 22,
-    "y": 12,
-    "width": 1236,
-    "height": 50,
-    "z": 142,
-    "tabOrder": 142
+    "x": 20,
+    "y": 2,
+    "width": 1240,
+    "height": 59,
+    "z": 40,
+    "tabOrder": 40
   },
   "visual": {
     "visualType": "textbox",
@@ -20,9 +20,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which employers show sustained permit activity into 2027-2028?",
+                    "value": "Which employers may record permits in both 2027 and 2028?",
                     "textStyle": {
-                      "fontSize": "22pt",
+                      "fontSize": "21pt",
                       "color": "#13304B",
                       "fontWeight": "bold"
                     }

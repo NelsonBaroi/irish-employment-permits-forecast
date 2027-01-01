@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "cd386c175afb727323b1",
   "position": {
-    "x": 22,
-    "y": 543,
-    "width": 600,
-    "height": 150,
-    "z": 5452,
-    "tabOrder": 5452
+    "x": 612,
+    "y": 385,
+    "width": 648,
+    "height": 180,
+    "z": 4462,
+    "tabOrder": 4462
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,8 @@
                 }
               },
               "queryRef": "numerical_sensitivity.origin",
-              "nativeQueryRef": "Origin"
+              "nativeQueryRef": "Cutoff",
+              "displayName": "Cutoff"
             },
             {
               "field": {
@@ -42,7 +43,8 @@
                 }
               },
               "queryRef": "numerical_sensitivity.top50_overlap",
-              "nativeQueryRef": "Tolerance Top50 overlap"
+              "nativeQueryRef": "Tighter fit",
+              "displayName": "Tighter fit"
             },
             {
               "field": {
@@ -56,7 +58,8 @@
                 }
               },
               "queryRef": "numerical_sensitivity.same_order",
-              "nativeQueryRef": "Same exact order"
+              "nativeQueryRef": "Same order?",
+              "displayName": "Same order?"
             },
             {
               "field": {
@@ -70,7 +73,8 @@
                 }
               },
               "queryRef": "numerical_sensitivity.latest_annual_top50_overlap",
-              "nativeQueryRef": "Latest-year overlap"
+              "nativeQueryRef": "Latest count",
+              "displayName": "Latest count"
             }
           ]
         }
@@ -108,7 +112,104 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Numerical and ranking sensitivity'"
+                  "Value": "'Shared keys out of 50 when the ranking changes'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

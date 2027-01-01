@@ -18,7 +18,7 @@ table count_validation
 		sourceColumn: mae
 		lineageTag: 3e4974cf-c521-576a-9a00-30b113a1c644
 		summarizeBy: none
-		formatString: 0.0
+		formatString: 0.00
 
 	column n
 		dataType: int64

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "28cf81cd8f168387e1c2",
   "position": {
-    "x": 632,
-    "y": 130,
-    "width": 626,
-    "height": 241,
+    "x": 612,
+    "y": 132,
+    "width": 648,
+    "height": 246,
     "z": 1932,
     "tabOrder": 1932
   },
@@ -28,7 +28,8 @@
                 }
               },
               "queryRef": "ranking_validation.method",
-              "nativeQueryRef": "Rank method"
+              "nativeQueryRef": "Ranking rule",
+              "displayName": "Ranking rule"
             },
             {
               "field": {
@@ -42,7 +43,8 @@
                 }
               },
               "queryRef": "ranking_validation.Base successes",
-              "nativeQueryRef": "Base / 150"
+              "nativeQueryRef": "Base / 150",
+              "displayName": "Base / 150"
             },
             {
               "field": {
@@ -56,7 +58,8 @@
                 }
               },
               "queryRef": "ranking_validation.Omit 2019 successes",
-              "nativeQueryRef": "Omit 2019 / 150"
+              "nativeQueryRef": "Omit 2019",
+              "displayName": "Omit 2019"
             }
           ]
         }
@@ -94,7 +97,104 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seven methods: active in both target years'"
+                  "Value": "'Selections with permits in both later years'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

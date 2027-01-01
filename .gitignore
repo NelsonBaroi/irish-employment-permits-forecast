@@ -1,4 +1,6 @@
-data/01 - Employer permits 2009-2025.csv
+data/*.csv
+data/*.xls*
 __pycache__/
 .ipynb_checkpoints/
 .pbi/
+.ruff_cache/

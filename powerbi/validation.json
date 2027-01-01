@@ -1,26 +1,20 @@
 {
-  "status": "Static source validation only; Power BI runtime refresh and rendered visual checks not performed.",
+  "checks": "Generated source and embedded CSVs. See README for the separate Desktop test.",
+  "rows": {
+    "employer_profiles": 50,
+    "employer_history": 950,
+    "annual_market": 17,
+    "ranking_validation": 42,
+    "count_validation": 6,
+    "interval_validation": 2,
+    "numerical_sensitivity": 4
+  },
   "verified": {
-    "profiles": 50,
-    "history_rows": 950,
-    "annual_market_rows": 17,
-    "rank_methods": 7,
-    "ranking_validation_rows": 42,
-    "model_key_unique": true,
-    "history_foreign_keys_complete": true,
-    "planning_bounds_valid": true,
-    "raw_held_coverage": [
-      0.8,
-      0.48
-    ],
-    "rounded_held_coverage": [
-      0.82,
-      0.5
-    ],
-    "report_json_parse": true,
-    "projection_bindings_resolve": true,
-    "forecast_only_dependencies": true,
-    "source_SHA256": {
+    "unique_profile_keys": true,
+    "complete_history_keys": true,
+    "planning_bounds": true,
+    "projection_bindings": true,
+    "embedded_csv_sha256": {
       "employer_profiles": "d07133526c4d1d6c8f0e59fde230437bf53abac430db2e451cc582ba2a226e4b",
       "employer_history": "651256031eff9a3b44df06e90aafd46f10f9b843291f3ef5cb8a71236b6b3855",
       "annual_market": "746db2d9250d880c04ab44b6422a1ddb351717a45691b5829700a8918be12828",
@@ -29,48 +23,5 @@
       "interval_validation": "d14a3dcbfc1ed6cbce8e81c15ff186d3744cf89a4757d8b779017c9d96c14a61",
       "numerical_sensitivity": "9718f84f6bb784d61f2fe05bfc7fd6087c0b9664065af379ef0c78a83921864b"
     }
-  },
-  "native_tmdl_deserialization": {
-    "partitions": 7.0,
-    "expressions": 1,
-    "accepted": true,
-    "measures": 7.0,
-    "version": "2.156.951.0",
-    "compatibility": 1600,
-    "tables": 7,
-    "relationships": 1
-  },
-  "microsoft_json_schema_validation": {
-    "checked_at_utc": "2026-12-23T15:41:52.369132+00:00",
-    "validated_files": 23,
-    "errors": [],
-    "unresolved": [],
-    "fetch_errors": []
-  },
-  "power_bi_runtime": {
-    "launch": "not attempted per user context",
-    "reason": "ATU sign-in issue being handled by user; Desktop closed, no reopen",
-    "refresh": "not performed",
-    "render": "not verified",
-    "credentials_entered": false
-  },
-  "forecast_edition_actual_outputs_hash_match": {
-    "employer_profiles": true,
-    "employer_history": true,
-    "annual_market": true,
-    "ranking_validation": true,
-    "count_validation": true,
-    "interval_validation": true,
-    "numerical_sensitivity": true
-  },
-  "embedded_snapshot_byte_matches": {
-    "employer_profiles": true,
-    "employer_history": true,
-    "annual_market": true,
-    "ranking_validation": true,
-    "count_validation": true,
-    "interval_validation": true,
-    "numerical_sensitivity": true
-  },
-  "build_source_status": "FINAL: generated from actual Forecast Edition outputs; exact source and embedded-byte equality verified."
+  }
 }

@@ -52,7 +52,7 @@ table employer_history
 		formatString: #,0
 
 	measure 'Planning estimate' = IF(HASONEVALUE(employer_profiles[company_key]), SUM(employer_history[estimate]))
-		formatString: #,0
+		formatString: #,0.0
 
 	partition employer_history = m
 		mode: import

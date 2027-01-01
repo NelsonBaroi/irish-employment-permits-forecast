@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "faf26b21a76f67511579",
   "position": {
-    "x": 632,
-    "y": 380,
-    "width": 626,
-    "height": 155,
-    "z": 4432,
-    "tabOrder": 4432
+    "x": 612,
+    "y": 570,
+    "width": 648,
+    "height": 140,
+    "z": 6312,
+    "tabOrder": 6312
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,8 @@
                 }
               },
               "queryRef": "interval_validation.horizon",
-              "nativeQueryRef": "Years"
+              "nativeQueryRef": "Years",
+              "displayName": "Years"
             },
             {
               "field": {
@@ -42,7 +43,8 @@
                 }
               },
               "queryRef": "interval_validation.observed_coverage",
-              "nativeQueryRef": "Raw held"
+              "nativeQueryRef": "Before rounding",
+              "displayName": "Before rounding"
             },
             {
               "field": {
@@ -56,7 +58,8 @@
                 }
               },
               "queryRef": "interval_validation.observed_coverage_published",
-              "nativeQueryRef": "Rounded held"
+              "nativeQueryRef": "Rounded",
+              "displayName": "Rounded"
             },
             {
               "field": {
@@ -70,7 +73,8 @@
                 }
               },
               "queryRef": "interval_validation.n",
-              "nativeQueryRef": "n"
+              "nativeQueryRef": "Cases",
+              "displayName": "Cases"
             }
           ]
         }
@@ -108,7 +112,104 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Time-safe empirical coverage; not calibrated intervals'"
+                  "Value": "'Coverage at the 2022 cutoff'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

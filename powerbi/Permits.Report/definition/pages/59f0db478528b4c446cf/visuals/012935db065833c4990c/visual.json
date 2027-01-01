@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "012935db065833c4990c",
   "position": {
-    "x": 22,
-    "y": 64,
-    "width": 1236,
-    "height": 62,
-    "z": 662,
-    "tabOrder": 662
+    "x": 20,
+    "y": 61,
+    "width": 1240,
+    "height": 48,
+    "z": 630,
+    "tabOrder": 630
   },
   "visual": {
     "visualType": "textbox",
@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Top 50 employer keys ranked by multi-factor historical activity, not personal sponsorship probability. Recorded employment permits across permit types. Individual permit categories and occupations are unavailable.",
+                    "value": "Select one row to see its history. Rank reflects continued permit activity across all permit types. It cannot predict hiring or sponsorship.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#13304B",

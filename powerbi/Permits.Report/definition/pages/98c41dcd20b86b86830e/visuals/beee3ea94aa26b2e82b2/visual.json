@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "beee3ea94aa26b2e82b2",
   "position": {
-    "x": 632,
-    "y": 543,
-    "width": 626,
-    "height": 150,
-    "z": 6062,
-    "tabOrder": 6062
+    "x": 20,
+    "y": 601,
+    "width": 574,
+    "height": 111,
+    "z": 6030,
+    "tabOrder": 6030
   },
   "visual": {
     "visualType": "textbox",
@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Logistic 126/150; latest year 125/150; recent totals 121/150 (omit 2019: 120). All tie at 40/50 in latest origin. Time-safe held coverage raw 80%/48%, rounded 82%/50%. Future research may link forecast employers to verified role requirements and skills; that work is not included in this forecast edition.",
+                    "value": "The three-year mean won only the 2022 test. That was enough to lower the average error across 300 forecasts from 86.78 to 67.83 permits.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#13304B",

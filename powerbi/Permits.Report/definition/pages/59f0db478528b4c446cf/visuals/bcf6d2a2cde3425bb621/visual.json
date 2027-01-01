@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "bcf6d2a2cde3425bb621",
   "position": {
-    "x": 22,
-    "y": 132,
-    "width": 1236,
-    "height": 305,
-    "z": 1342,
-    "tabOrder": 1342
+    "x": 20,
+    "y": 112,
+    "width": 1240,
+    "height": 325,
+    "z": 1140,
+    "tabOrder": 1140
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,8 @@
                 }
               },
               "queryRef": "employer_profiles.reliability_rank",
-              "nativeQueryRef": "Rank"
+              "nativeQueryRef": "Rank",
+              "displayName": "Rank"
             },
             {
               "field": {
@@ -42,7 +43,8 @@
                 }
               },
               "queryRef": "employer_profiles.employer",
-              "nativeQueryRef": "Employer"
+              "nativeQueryRef": "Employer",
+              "displayName": "Employer"
             },
             {
               "field": {
@@ -56,7 +58,8 @@
                 }
               },
               "queryRef": "employer_profiles.permits_2023",
-              "nativeQueryRef": "2023"
+              "nativeQueryRef": "2023",
+              "displayName": "2023"
             },
             {
               "field": {
@@ -70,7 +73,8 @@
                 }
               },
               "queryRef": "employer_profiles.permits_2024",
-              "nativeQueryRef": "2024"
+              "nativeQueryRef": "2024",
+              "displayName": "2024"
             },
             {
               "field": {
@@ -84,7 +88,8 @@
                 }
               },
               "queryRef": "employer_profiles.permits_2025",
-              "nativeQueryRef": "2025"
+              "nativeQueryRef": "2025",
+              "displayName": "2025"
             },
             {
               "field": {
@@ -98,7 +103,8 @@
                 }
               },
               "queryRef": "employer_profiles.active_recent",
-              "nativeQueryRef": "Active years / 3"
+              "nativeQueryRef": "Active / 3",
+              "displayName": "Active / 3"
             },
             {
               "field": {
@@ -112,7 +118,8 @@
                 }
               },
               "queryRef": "employer_profiles.2027 plan and range",
-              "nativeQueryRef": "2027 plan [range]"
+              "nativeQueryRef": "2027 [range]",
+              "displayName": "2027 [range]"
             },
             {
               "field": {
@@ -126,7 +133,8 @@
                 }
               },
               "queryRef": "employer_profiles.2028 plan and range",
-              "nativeQueryRef": "2028 plan [range]"
+              "nativeQueryRef": "2028 [range]",
+              "displayName": "2028 [range]"
             }
           ]
         }
@@ -164,7 +172,104 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 50: recorded counts and 2027-28 planning estimates'"
+                  "Value": "'Top 50    |    Recorded permits and annual estimates [scenario range]'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }

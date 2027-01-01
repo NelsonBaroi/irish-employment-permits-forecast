@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "9faed4e443dac187e3ce",
   "position": {
-    "x": 22,
-    "y": 443,
-    "width": 733,
+    "x": 20,
+    "y": 452,
+    "width": 764,
     "height": 250,
-    "z": 4452,
-    "tabOrder": 4452
+    "z": 4540,
+    "tabOrder": 4540
   },
   "visual": {
     "visualType": "lineChart",
@@ -29,6 +29,7 @@
               },
               "queryRef": "employer_history.year",
               "nativeQueryRef": "Year",
+              "displayName": "Year",
               "active": true
             }
           ]
@@ -47,7 +48,8 @@
                 }
               },
               "queryRef": "employer_history.Observed permits",
-              "nativeQueryRef": "Observed"
+              "nativeQueryRef": "Observed",
+              "displayName": "Observed"
             },
             {
               "field": {
@@ -61,7 +63,8 @@
                 }
               },
               "queryRef": "employer_history.Planning estimate",
-              "nativeQueryRef": "Planning estimate"
+              "nativeQueryRef": "Planning estimate",
+              "displayName": "Planning estimate"
             }
           ]
         }
@@ -99,7 +102,87 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select one employer above to inspect activity history'"
+                  "Value": "'Selected employer    |    Recorded permits and estimates'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#13304B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

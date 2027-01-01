@@ -1,5 +1,5 @@
 {
-  "scope": "Forecast only; unchanged original CSV retained locally, public release excludes name-bearing raw data",
+  "scope": "The original consolidated CSV is private. The field guide documents the annual sources.",
   "inputs": [
     {
       "file": "01 - Employer permits 2009-2025.csv",
@@ -8,8 +8,8 @@
     },
     {
       "file": "01 - Data source and field guide.html",
-      "sha256": "2cb6cd30692059c131db31e85dea56b35d9c34359f074aba10924a1c5af971d5",
-      "bytes": 11664
+      "sha256": "d44745ef95726a0914bf18c1b848d94d4958c89737a696d897c8832edca4bc5b",
+      "bytes": 11584
     }
   ]
 }
